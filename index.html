@@ -366,7 +366,7 @@ const blinkL=[],blinkR=[],brakeM=std(0x7a0c0c,{emissive:0xff2222,emissiveIntensi
    poly([[860,0],[885,0],[610,372],[590,372]],'#ffe680');
    g.fillStyle='#c8102e';g.font='italic 800 62px Rubik,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';
    g.fillText('EJECUTIVO',frontLeft?470:554,250);
-   g.font='800 54px Rubik,Arial,sans-serif';g.fillText('1625',frontLeft?(door?330:150):(W-150),318);
+   g.font='800 54px Rubik,Arial,sans-serif';g.fillText('1625',frontLeft?(door?330:150):(door?W-330:W-150),318);
    g.strokeStyle='rgba(60,80,100,.45)';g.lineWidth=3;for(const x of[420,560,700]){g.beginPath();g.moveTo(X(x),290);g.lineTo(X(x),360);g.stroke()}
    return tex(c)}
  function frontTex(){const[c,g]=mk(512,512);g.fillStyle=BODY;g.fillRect(0,0,512,512);
@@ -383,8 +383,9 @@ const blinkL=[],blinkR=[],brakeM=std(0x7a0c0c,{emissive:0xff2222,emissiveIntensi
  const add2=(geo,m,x,y,z)=>{const o=cast(new THREE.Mesh(geo,m));o.position.set(x,y,z);car.add(o);return o};
  add2(new RoundedBoxGeometry(BW,BH,BL,4,.1),bodyM,0,Y0+BH/2,0);
  const decal=(t,w,h)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.35,metalness:.2}));
- const sR=decal(sideTex(true,true),BL-.22,BH-.2);sR.position.set(BW/2+.002,Y0+BH/2,0);sR.rotation.y=Math.PI/2;car.add(sR);
- const sL=decal(sideTex(false,false),BL-.22,BH-.2);sL.position.set(-BW/2-.002,Y0+BH/2,0);sL.rotation.y=-Math.PI/2;car.add(sL);
+ // the bus's right-hand side is local -x (door side, as in Mexico)
+ const sR=decal(sideTex(false,true),BL-.22,BH-.2);sR.position.set(-BW/2-.002,Y0+BH/2,0);sR.rotation.y=-Math.PI/2;car.add(sR);
+ const sL=decal(sideTex(true,false),BL-.22,BH-.2);sL.position.set(BW/2+.002,Y0+BH/2,0);sL.rotation.y=Math.PI/2;car.add(sL);
  const fr=decal(frontTex(),BW-.2,BH-.2);fr.position.set(0,Y0+BH/2,BL/2+.002);car.add(fr);
  const rr=decal(rearTex(),BW-.2,BH-.2);rr.position.set(0,Y0+BH/2,-BL/2-.002);rr.rotation.y=Math.PI;car.add(rr);
  add2(new RoundedBoxGeometry(.5,.08,.5,2,.03),std(0xdfe7ef,{roughness:.5}),0,Y0+BH+.03,-.35);
